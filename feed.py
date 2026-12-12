@@ -105,11 +105,18 @@ def check(folder):
     index=read(folder/INDEX)
     if index['schema']!=1: raise ValueError('Unknown feed schema')
     catalog=pin_catalog()
+    approved = {component for component, spec in catalog.items() if spec['distribution'] == 'mirror'}
+    if set(index['packages']) != approved:
+        raise ValueError('The feed package list does not match the approved mirror components')
     for id,data in index['packages'].items():
         if id not in catalog or catalog[id]['distribution']!='mirror':raise ValueError('Unapproved mirror component: '+id)
         name=safe(data['file'])
         if '/' in name or not verify(folder/name,data):raise ValueError('Missing or corrupted package: '+id)
         check_zip(folder/name,members(id,catalog[id]))
+    for installer in read(ROOT/'windows-prerequisites.json')['files']:
+        path = folder / installer['file']
+        if path.exists() and not verify(path, installer):
+            raise ValueError('Windows prerequisite does not match the publisher pin: '+path.name)
     print('verified',len(index['packages']),'mirrored components')
 def fetch(id,base,destination,trusted):
     # Trust the index that ships with the launcher, never an unsigned replacement from the feed itself.

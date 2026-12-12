@@ -60,6 +60,11 @@ class FeedChecks(unittest.TestCase):
             self.assertFalse(asset.exists())
             with self.assertRaisesRegex(ValueError,'corrupted'):
                 feed.check(second)
+            incomplete = feed.read(trusted)
+            incomplete['packages'].pop('fsr')
+            feed.write_json(second/feed.INDEX,incomplete)
+            with self.assertRaisesRegex(ValueError,'package list'):
+                feed.check(second)
 
 
 if __name__=='__main__':
