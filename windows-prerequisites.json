@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "file": "MicrosoftEdgeWebView2RuntimeInstallerX64.exe",
+      "sha256": "00e9d4b9a1fc262393234092f4aa5ec565479caed2801d2df01634a7429674eb",
+      "length": 295406344,
+      "url": "https://go.microsoft.com/fwlink/?linkid=2124701",
+      "distribution": "optional-mirror",
+      "publisher": "Microsoft Corporation"
+    },
+    {
+      "file": "VC_redist.x64.exe",
+      "sha256": "7aca0477c32519e54d888102ecf02495c8c05f83d61858a73bf75958ddc29835",
+      "length": 18863152,
+      "url": "https://aka.ms/vs/17/release/vc_redist.x64.exe",
+      "distribution": "publisher",
+      "publisher": "Microsoft Corporation"
+    }
+  ]
+}
