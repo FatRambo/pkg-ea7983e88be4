@@ -91,8 +91,9 @@ def build(out,windows=None,bundle=False):
                     staged.replace(dest)
             extras[dest.name]=dest
     write_json(out/INDEX,{'schema':1,'packages':packages})
-    for name in ['dependency-pins.json','windows-prerequisites.json','README.md']:
+    for name in ['dependency-pins.json','windows-prerequisites.json']:
         shutil.copyfile(ROOT/name,out/name)
+    shutil.copyfile(ROOT/'MAINTAINING.md',out/'README.md')
     if bundle:
         content={e['file']:out/e['file'] for e in packages.values()}
         content.update(extras)
